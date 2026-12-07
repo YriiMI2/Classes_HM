@@ -24,14 +24,14 @@ public:
 		AverageGrade(averageGrade);
 	}
 
-	string Name() {
+	string Name() const {
 		return name;
 	}
 	void Name(string name) {
 		this->name = name;
 	}
 
-	int Age() {
+	int Age() const {
 		return age;
 	}
 	void Age(int age) {
@@ -41,7 +41,7 @@ public:
 		else this->age = age;
 	}
 
-	double AverageGrade() {
+	double AverageGrade() const {
 		return averageGrade;
 	}
 	void AverageGrade(double averageGrade) {
@@ -63,17 +63,17 @@ public:
 	}
 	void input(istream& is) {
 		string tmp;
-		cin >> tmp;
+		is >> tmp;
 		Name(tmp);
 		int age;
-		cin >> age;
+		is >> age;
 		Age(age);
 		double avg;
-		cin >> avg;
+		is >> avg;
 		AverageGrade(avg);
 	}
 
-	bool isExelent() {
+	bool isExcellent() const {
 		return averageGrade >= 90;
 	}
 };
@@ -96,7 +96,7 @@ void Task1_main() {
 	cout << "Введіть ім'я студента, його вік та середній бал: ";
 	cin >> student;
 
-	string message = student.isExelent() ? " " : " не ";
+	string message = student.isExcellent() ? " " : " не ";
 	cout << "Студент: " << student << message << "є відмінником" << endl;
 }
 
@@ -108,53 +108,53 @@ class MyRectangle {
 
 private:
 	double width;
-	double heigth;
+	double height;
 
 public:
-	MyRectangle():width(0), heigth(0) {
+	MyRectangle():width(0), height(0) {
 
 	}
 	MyRectangle(double width, double height = 1) {
 		Width(width);
-		Heigth(height);
+		Height(height);
 	}
 
 	void Width(double width) {
 		if (width < 0) width = 1;
 		this->width = width;
 	}
-	double Width() {
+	double Width() const {
 		return width;
 	}
 
-	void Heigth(double heigth) {
-		if (heigth < 0) heigth = 1;
-		this->heigth = heigth;
+	void Height(double height) {
+		if (height < 0) height = 1;
+		this->height = height;
 	}
-	double Heigth() {
-		return heigth;
+	double Height() const {
+		return height;
 	}
 
-	double getPerimetr() {
-		return 2 * (heigth + width);
+	double getPerimeter() const {
+		return 2 * (height + width);
 	}
-	double getArea() {
-		return heigth * width;
+	double getArea() const {
+		return height * width;
 	}
 
 	void input(istream& is) {
 		double h, w;
 		is >> w >> h;
 		Width(w);
-		Heigth(h);
+		Height(h);
 	}
-	void input(double width, double heigth) {
+	void input(double width, double height) {
 		Width(width);
-		Heigth(heigth);
+		Height(height);
 	}
 
 	void output(ostream& os) const {
-		os << width << " " << heigth;
+		os << width << " " << height;
 	}
 
 };
@@ -179,7 +179,7 @@ void Task2_main() {
 
 	cout << "Прямокутник (ширина висота): " << rectangle << '\n';
 	cout << "Площа: " << rectangle.getArea() << '\n';
-	cout << "Периметр: " << rectangle.getPerimetr() << '\n';
+	cout << "Периметр: " << rectangle.getPerimeter() << '\n';
 
 }
 
